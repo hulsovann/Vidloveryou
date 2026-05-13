@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #1e0033, #330022);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    .big-heart {
+      display: grid;
+      grid-template-columns: repeat(9, 28px);
+      gap: 7px;
+      width: 280px;
+      margin: 0 auto 30px;
+      filter: drop-shadow(0 0 25px #ff3366);
+    }
+
+    .big-heart span {
+      font-size: 25px;
+      animation: heartFloat 3s infinite;
+      animation-delay: calc(var(--i) * 70ms);
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: scale(0.7) translateY(0); }
+      50% { transform: scale(1.15) translateY(-8px); }
+    }
+
+    .love-text {
+      font-size: 52px;
+      color: white;
+      text-shadow: 
+        0 0 20px #ff66aa,
+        0 0 40px #ff3399;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #ff3366; }
+      to { text-shadow: 0 0 50px #ff99cc, 0 0 70px #ff3399; }
+    }
+
+    .character {
+      position: absolute;
+      left: -70px;
+      bottom: 50px;
+      font-size: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="character">💗</div>
+    
+    <div class="big-heart" id="heartContainer"></div>
+    
+    <h1 class="love-text">I Love You VID🌷</h1>
+  </div>
+
+  <script>
+    const container = document.getElementById('heartContainer');
+    
+    // Create heart shape pattern
+    const heartPattern = [
+      0,1,1,0,0,1,1,0,0,
+      1,1,1,1,1,1,1,1,0,
+      1,1,1,1,1,1,1,1,1,
+      1,1,1,1,1,1,1,1,1,
+      0,1,1,1,1,1,1,1,0,
+      0,0,1,1,1,1,1,0,0,
+      0,0,0,1,1,1,0,0,0,
+      0,0,0,0,1,0,0,0,0
+    ];
+
+    heartPattern.forEach((isHeart, i) => {
+      const span = document.createElement('span');
+      span.textContent = isHeart ? '❤️' : '';
+      span.style.setProperty('--i', i);
+      container.appendChild(span);
+    });
+  </script>
+</body>
+</html>
